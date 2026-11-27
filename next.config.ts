@@ -1,13 +1,25 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+// Keep these in sync with APOD_IMAGE_HOSTS in lib/apod.ts.
+const imageSources = [
+  "'self'",
+  "data:",
+  "blob:",
+  "https://i.scdn.co",
+  "https://image-cdn-ak.spotifycdn.com",
+  "https://image-cdn-fa.spotifycdn.com",
+  "https://mosaic.scdn.co",
+  "https://tiles.openfreemap.org",
+  "https://assets.science.nasa.gov",
+].join(" ");
 // Static pages need Next.js's inline hydration scripts. Nonce-based CSP would
 // require rendering every page per request and disable the launch page's ISR.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://i.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com https://mosaic.scdn.co https://tiles.openfreemap.org",
+  `img-src ${imageSources}`,
   "font-src 'self'",
   `connect-src 'self' https://tiles.openfreemap.org${isDev ? " ws: wss:" : ""}`,
   "worker-src 'self' blob:",
